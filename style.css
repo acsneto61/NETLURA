@@ -1,0 +1,185 @@
+/* Define variáveis CSS globais que controlam cores, espaçamentos e sombras do design Netflix */
+:root {
+    /* Cor de fundo principal - cinza muito escuro */
+    --bg: #141414;
+    /* Cor de superfície com transparência leve para elementos secundários */
+    --surface: rgba(255, 255, 255, 0.08);
+    /* Cor de superfície mais forte com transparência ligeiramente maior */
+    --surface-strong: rgba(255, 255, 255, 0.12);
+    /* Cor do texto - branco */
+    --text: #ffffff;
+    /* Cor para textos secundários - cinza médio */
+    --muted: #b3b3b3;
+    /* Cor destaque - vermelho Netflix */
+    --accent: #e50914;
+    /* Sombra padrão para elementos com profundidade */
+    --shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* Aplica box-sizing border-box a TODOS os elementos (antes e depois também) para melhor controle de dimensões */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Estilos globais para o elemento html */
+html {
+    /* Define a fonte padrão da página */
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    /* Faz o scroll ser suave ao navegar entre seções */
+    scroll-behavior: smooth;
+}
+
+/* Estilos para o elemento body (corpo da página) */
+body {
+    /* Garante que o corpo tenha no mínimo 100% da altura da viewport */
+    min-height: 100vh;
+    /* Remove a margem padrão do navegador */
+    margin: 0;
+    /* Cria um gradiente de fundo com efeito radial (vermelho no topo) e linear (escuro para mais escuro) */
+    background: radial-gradient(circle at top, rgba(229, 9, 20, 0.14), transparent 30%),
+        linear-gradient(180deg, #141414 0%, #090909 100%);
+    /* Define a cor do texto como a cor definida na variável --text */
+    color: var(--text);
+}
+
+/* Estilos para o elemento main (container principal) */
+main {
+    /* Altura mínima de 100% da viewport */
+    min-height: 100vh;
+    /* Ativa flexbox para layout flexível */
+    display: flex;
+    /* Organiza os itens em coluna (de cima para baixo) */
+    flex-direction: column;
+    /* Centraliza os itens verticalmente */
+    justify-content: center;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+    /* Adiciona espaçamento interno (3rem = 48px no topo/bottom, 1.25rem = 20px nos lados) */
+    padding: 3rem 1.25rem;
+}
+
+/* Estilos para o elemento header (cabeçalho) */
+header {
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Adiciona espaço abaixo do cabeçalho */
+    margin-bottom: 2.5rem;
+}
+
+/* Estilos para o título h1 */
+h1 {
+    /* Tamanho responsivo: mínimo 2.5rem, até 5% da largura da viewport, máximo 4.5rem */
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    /* Reduz o espaçamento entre letras para um look mais condensado */
+    letter-spacing: -0.05em;
+    /* Altura da linha (espaçamento vertical entre linhas de texto) */
+    line-height: 1.03;
+    /* Remove a margem padrão do h1 */
+    margin: 0;
+}
+
+/* Estilos para a seção de perfis */
+.profiles {
+    /* Largura máxima de 980px, mas pode ser menor em telas pequenas */
+    width: min(100%, 980px);
+    /* Ativa grid layout (sistema de grid) */
+    display: grid;
+    /* Espaço entre os itens do grid */
+    gap: 1.5rem;
+    /* Auto-fit cria colunas com mínimo 120px, expandindo para preencher o espaço disponível */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+/* Estilos para cada cartão de perfil */
+.profile {
+    /* Cartão sem fundo e sem borda */
+    background: transparent;
+    border: none;
+    /* Cantos arredondados */
+    border-radius: 1.25rem;
+    /* Esconde qualquer conteúdo que sair dos limites do elemento */
+    overflow: hidden;
+    /* Sem sombra */
+    box-shadow: none;
+    /* Define animações suaves para transform, cor da borda e cor de fundo com duração de 0.25s */
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    /* Muda o cursor para pointer indicando que é clicável */
+    cursor: pointer;
+}
+
+/* Efeito hover - o que acontece quando o mouse passa sobre o perfil */
+.profile:hover {
+    /* Move o elemento 8px para cima */
+    transform: translateY(-8px);
+    /* Remove o fundo no hover */
+    background: transparent;
+    /* Remove qualquer borda no hover */
+    border-color: transparent;
+}
+
+/* Estilos para a figura dentro do perfil */
+.profile figure {
+    /* Remove a margem padrão do elemento figure */
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Estilos para a imagem dentro do perfil */
+.profile img {
+    /* Faz a imagem ser um bloco (remove espaço em branco abaixo) */
+    display: block;
+    /* Imagem ocupa 100% da largura do container */
+    width: min(140px, 100%);
+    margin: 0 auto;
+    /* Altura automática mantendo proporção */
+    height: auto;
+    /* Garante que a imagem preencha o espaço sem distorcer */
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 1rem;
+}
+
+/* Estilos para o texto (nome) abaixo da imagem */
+.profile figcaption {
+    /* Espaçamento interno: 1rem em cima, 1.15rem nos lados, 1.25rem embaixo */
+    padding: 1rem 1.15rem 1.25rem;
+    /* Tamanho da fonte */
+    font-size: 1rem;
+    /* Cor do texto branco */
+    color: var(--text);
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Fundo com transparência */
+   
+}
+
+/* Estilos para o link ao redor do perfil */
+.profile-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile-link:hover {
+    text-decoration: none;
+}
+
+/* Media query - estilos para telas pequenas (até 520px de largura) */
+@media (max-width: 520px) {
+    /* Reduz o espaçamento interno do main em telas pequenas */
+    main {
+        padding: 2rem 1rem;
+    }
+
+    /* Reduz o espaço entre os perfis em telas pequenas */
+    .profiles {
+        gap: 1rem;
+    }
+
+    /* Define um tamanho de fonte fixo para o h1 em telas pequenas */
+    h1 {
+        font-size: 2.5rem;
+    }
+}

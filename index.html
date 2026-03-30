@@ -1,0 +1,73 @@
+<!-- Declara o tipo de documento como HTML5 -->
+<!DOCTYPE html>
+
+<!-- Tag raiz da página - define o idioma como português brasileiro -->
+<html lang="pt-br">
+
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 (suporta acentos e caracteres especiais) -->
+    <meta charset="UTF-8">
+    
+    <!-- Configure a janela de visualização para responsividade em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título da página que aparece na aba do navegador -->
+    <title>Netflix</title>
+    
+    <!-- Importa o arquivo CSS externo para estilização -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Container principal da página -->
+    <main>
+        <!-- Cabeçalho da página -->
+        <header>
+            <!-- Título principal: "Quem está assistindo?" -->
+            <h1>Quem está assistindo?</h1>
+        </header>
+        
+        <!-- Seção que contém os perfis de usuários com label para acessibilidade -->
+        <section class="profiles" aria-label="Perfis de usuário">
+            
+            <!-- Primeiro perfil (artigo com classe 'profile' para estilização) -->
+            <article class="profile">
+                <a class="profile-link" href="catalogo/catalogo.html" data-nome="Antonio" data-imagem="assets/perfil 1.png">
+                    <figure>
+                        <!-- Imagem do avatar do perfil 1 com texto alternativo -->
+                        <img src="assets/perfil 1.png" alt="Avatar do Perfil 1">
+                        <!-- Legenda da figura (nome do perfil) -->
+                        <figcaption>Antonio</figcaption>
+                    </figure>
+                </a>
+            </article>
+            
+            <!-- Segundo perfil -->
+            <article class="profile">
+                <a class="profile-link" href="catalogo/catalogo.html" data-nome="Rodrigo" data-imagem="assets/perfil 2.png">
+                    <figure>
+                        <!-- Imagem do avatar do perfil 2 -->
+                        <img src="assets/perfil 2.png" alt="Avatar do Perfil 2">
+                        <!-- Nome do segundo perfil -->
+                        <figcaption>Rodrigo</figcaption>
+                    </figure>
+                </a>
+            </article>
+            
+            <!-- Terceiro perfil -->
+            <article class="profile">
+                <a class="profile-link" href="catalogo/catalogo.html" data-nome="Marcia" data-imagem="assets/perfil 3.png">
+                    <figure>
+                        <!-- Imagem do avatar do perfil 3 -->
+                        <img src="assets/perfil 3.png" alt="Avatar do Perfil 3">
+                        <!-- Nome do terceiro perfil -->
+                        <figcaption>Marcia</figcaption>
+                    </figure>
+                </a>
+            </article>
+        </section>
+
+    </main>
+    <script src="js/index.js"></script>
+</body>
+</html>
